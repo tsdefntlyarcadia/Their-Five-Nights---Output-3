@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Their Five Nights in the Dark</title>
+<meta name="claude:search" content="A candle-lit digital showcase for Jhumpa Lahiri's short story A Temporary Matter, with a landing page, curator statement, analysis essay, interactive activity and pedagogical rationale. In the activity, readers drag a candle across dark parchment scrolls to reveal handwritten night summaries, then drag confession slips along a line from harmless to hurtful and answer reading questions. Looks like a candle-lit letter or Twine-style choice story.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Caveat:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#151017;--panel:#1d1720;--line:#2f2632;--ink:#e6dccd;--soft:#b3a796;--ember:#d98a5c;--glow:#f3c487;--paper:#cfc0a3;--paperink:#3b2b1d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(90% 60% at 50% 0,#271c25 0,var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:18px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell English",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,64px)}h2{font-size:clamp(28px,4.4vw,46px)}h3{font-size:clamp(20px,1.4vw + 12px,26px)}
+a{color:var(--glow)}button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+@media(min-width:1100px){body{font-size:20px}}@media(min-width:1600px){body{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#landing{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,72px);max-width:1320px;margin:0 auto;padding:40px clamp(18px,4vw,56px)}
+.portrait{position:relative;justify-self:center;width:min(500px,78vw)}
+.portrait img{width:100%;display:block;border-radius:200px 200px 14px 14px;filter:sepia(.25) brightness(.85) contrast(.95);box-shadow:0 0 0 1px #f3c48733,0 30px 80px #000a}
+.portrait::after{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle at 50% 85%,#f3c48733,transparent 60%);pointer-events:none;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.land p{color:var(--soft);margin:.3em 0}
+.land .name{font-family:Caveat,cursive;font-size:clamp(34px,5vw,46px);color:var(--glow);line-height:1.1;margin:.5em 0 .1em}
+.land .out{font-size:16px;letter-spacing:.02em;color:var(--ember);margin-bottom:10px}
+.enter{margin-top:26px;min-height:52px;padding:12px 30px;border-radius:99px;border:1px solid var(--ember);background:var(--ember);color:#1b130e;font-weight:600;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.enter:hover{box-shadow:0 0 30px #d98a5c66}
+@media(max-width:780px){#landing{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:30px}.enter{width:100%;justify-content:center}}
+</style>
+<section id="landing">
+  <div class="portrait"><img src="photo.jpg" alt="Portrait of Lance Andrei D. Ballesteros in his PNU uniform in front of the Philippine Normal University North Luzon sign"></div>
+  <div class="land">
+    <p class="out">Output 3: Creative Critical Response</p>
+    <h1>Their Five Nights in the Dark</h1>
+    <p>A digital showcase on Jhumpa Lahiri’s “A Temporary Matter”</p>
+    <p class="name">Lance Andrei D. Ballesteros</p>
+    <p>II - BSEENG</p>
+    <p>TP-S-ENG04: Contemporary and Popular Literature</p>
+    <p>Submitted to Elma B. Siyang, Course Professor</p>
+    <button class="enter" id="enter" type="button">Light a candle and enter</button>
+  </div>
+</section>
+
+<style>
+#site[hidden],#landing[hidden]{display:none}
+.top{position:sticky;top:0;z-index:5;background:#151017e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top div{max-width:1320px;margin:0 auto;padding:10px clamp(14px,4vw,48px);display:flex;gap:6px;overflow-x:auto;align-items:center}
+.top a{flex:none;text-decoration:none;color:var(--soft);padding:8px 14px;border-radius:99px;font-size:16px;min-height:44px;display:flex;align-items:center}
+.top a.on{color:#1b130e;background:var(--glow)}
+.top .home{font-family:Caveat,cursive;font-size:24px;color:var(--glow);margin-right:auto}
+.page{max-width:1240px;margin:0 auto;padding:36px clamp(14px,4vw,48px) 60px}
+.page[hidden]{display:none}
+.kick{color:var(--ember);font-size:15px;margin:0 0 6px}
+.prose p{margin:0 0 1em}
+.prose blockquote{margin:1em 0;padding:4px 0 4px 18px;border-left:2px solid #f3c48766;color:var(--soft)}
+.box{background:#ffffff06;border:1px solid var(--line);border-radius:16px;padding:22px}
+</style>
+<div id="site" hidden>
+<nav class="top" aria-label="Showcase sections"><div>
+  <a class="home" href="#home">Five Nights</a>
+  <a href="#author">About the Author</a>
+  <a href="#statement">Curator Statement</a>
+  <a href="#essay">Analysis Essay</a>
+  <a href="#activity">Activity</a>
+  <a href="#rationale">Rationale</a>
+  <a href="#references">References</a>
+</div></nav>
+
+<style>
+.author{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.stage{position:relative;display:grid;place-items:center;min-height:clamp(440px,48vw,640px);perspective:1000px;overflow:clip;padding:20px 0 40px}
+.stage .disc{position:absolute;width:min(440px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 28%,#f3c487,#d98a5c 52%,#6e3320);opacity:.92;box-shadow:0 0 90px #d98a5c55;animation:discpulse 6s ease-in-out infinite}
+@keyframes discpulse{50%{transform:scale(1.04)}}
+.stage .bigname{position:absolute;left:0;right:0;bottom:16%;text-align:center;font:400 clamp(72px,14vw,180px)/.9 "IM Fell English",Georgia,serif;letter-spacing:.03em;color:transparent;-webkit-text-stroke:1.5px #f3c4875c;white-space:nowrap;pointer-events:none;user-select:none}
+.tilt{position:relative;width:min(400px,82%);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .18s ease-out}
+.float{animation:hover 5.5s ease-in-out infinite;will-change:transform;filter:drop-shadow(0 28px 26px #000a) drop-shadow(0 0 30px #f3c48722)}
+.float img{width:100%;display:block;aspect-ratio:646/926;object-fit:contain;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+@keyframes hover{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-26px) rotate(-1deg)}}
+.stage .shade{position:absolute;bottom:7%;left:50%;width:min(250px,52%);height:28px;margin-left:calc(min(250px,52%) / -2);border-radius:50%;background:radial-gradient(#000c,#0000 70%);animation:shade 5.5s ease-in-out infinite}
+@keyframes shade{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.7);opacity:.5}}
+.stage .chip{position:absolute;right:4%;top:14%;background:#151017e6;border:1px solid #f3c48766;color:var(--glow);border-radius:99px;padding:8px 16px;font-size:15px;box-shadow:0 10px 24px #0008;animation:hover2 4.6s ease-in-out infinite}
+@keyframes hover2{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 22px}
+.facts div{background:#ffffff06;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.facts b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ember);font-weight:600}
+.facts span{display:block;margin-top:2px;line-height:1.35}
+.lead{font-size:1.15em;color:var(--ink)}
+mark{background:#f3c487;color:#1b130e;padding:0 4px;border-radius:3px}
+@media(max-width:860px){.author{grid-template-columns:minmax(0,1fr)}.stage{min-height:460px}.stage .chip{right:0}}
+</style>
+<section class="page prose" id="p-author" hidden>
+  <div class="author">
+    <div class="stage" id="stage3d">
+      <div class="disc"></div>
+      <div class="bigname" aria-hidden="true">LAHIRI</div>
+      <div class="tilt" id="tilt"><div class="float"><img src="author.webp" alt="Cutout photo of Jhumpa Lahiri, smiling, with dark shoulder-length hair, floating in front of a glowing disc" width="646" height="926"></div></div>
+      <div class="shade"></div>
+      <div class="chip">Pulitzer Prize, 2000</div>
+    </div>
+    <div>
+      <p class="kick">Overview</p>
+      <h2>Meet the Author: Jhumpa Lahiri</h2>
+      <p class="lead">Jhumpa Lahiri wrote “A Temporary Matter.” The story opens her first book, <i>Interpreter of Maladies</i> (1999).</p>
+      <div class="facts">
+        <div><b>Born</b><span>1967, London</span></div>
+        <div><b>Raised</b><span>Rhode Island, USA</span></div>
+        <div><b>Family roots</b><span>West Bengal, India</span></div>
+        <div><b>Writes in</b><span>English and Italian</span></div>
+      </div>
+      <p>Lahiri was born in London to Bengali parents from West Bengal, India. The family moved to Rhode Island when she was a young child. She spoke Bengali at home and learned English as she grew (Lewis Center for the Arts, 2020). She studied at Barnard College and then at Boston University (Barnard College, n.d.; National Endowment for the Humanities [NEH], n.d.).</p>
+      <p>Her fiction follows Bengali immigrants and their children in the United States. <i>Interpreter of Maladies</i> won the 2000 Pulitzer Prize for Fiction when she was 32 (NEH, n.d.; The Pulitzer Prizes, n.d.). Her novel <i>The Lowland</i> was a finalist for both the Booker Prize and the National Book Award (NEH, n.d.). She received the National Humanities Medal in 2014.</p>
+      <p>After college, she fell in love with Italian on a trip to Florence. Later she began to write in Italian, and today she writes in both English and Italian (Lewis Center for the Arts, 2020; Barnard College, n.d.). Today she teaches at Barnard College, where she directs the Creative Writing Program (Barnard College, n.d.).</p>
+      <p><b>Why this matters for the story:</b> Lahiri writes about people who live between two worlds. That idea helps explain Shoba and Shukumar, who have no shared ritual to mourn their son (Monaco, 2015).</p>
+    </div>
+  </div>
+</section>
+
+<section class="page prose" id="p-statement" hidden>
+  <p class="kick">Section 1</p>
+  <h2>Curator Statement</h2>
+  <p>Readers of “A Temporary Matter” find out the truth at the same moment Shukumar does, and by then it is too late. That shared shock is why I chose this story for my showcase.</p>
+<p>Jhumpa Lahiri’s “A Temporary Matter” first appeared in <i>The New Yorker</i> in 1998. A year later it opened her debut collection, <i>Interpreter of Maladies</i> (1999), which won the 2000 Pulitzer Prize for Fiction (The Pulitzer Prizes, n.d.). The story follows Shoba and Shukumar, an Indian American couple in Boston. Their son was stillborn six months earlier. They still share a house, but they barely speak. When the electric company announces a one-hour blackout for five evenings, Shoba suggests a game. In the dark, each of them will tell the other something they have never said before.</p>
+<p>My argument is that Lahiri tells the story only through Shukumar’s limited point of view and gives it no clear villain. Those two choices show that grief kept silent can break a marriage more surely than the loss itself. The silence is not only private. Gender expectations, career pressure, and a community that sends a sympathy card but keeps its distance all feed it.</p>
+<p>I chose this text for practical and literary reasons. The language is plain, and a student can finish the story in one sitting. But the quiet surface hides hard questions about honesty, blame, and whether love can survive grief. The story also teaches a reading habit students can use anywhere: ask whose eyes we are seeing through, and what those eyes might miss.</p>
+<p>My audience is senior high school and first-year college readers. Most of them have never lost a child. Many know, though, what it is like to live with someone and still feel alone. The story lets them think about that from a safe distance.</p>
+<p>The showcase has four parts. This statement introduces the text. The essay looks at how point of view and moral ambiguity work in the story, and how social pressure shapes the couple’s grief. The activity, “Their Five Nights in the Dark,” is a choice-based scenario on a simple website. Readers move through the five evenings in order, sort the couple’s confessions, predict what Shoba is hiding, and then compare that guess with the ending. Because they learn the truth late, as Shukumar does, they feel the limit of his point of view before they have a name for it. The rationale explains why I chose this tool and design.</p>
+<p><i>Content note: This story deals with pregnancy loss and grief. Please read with care.</i></p>
+</section>
+
+<section class="page prose" id="p-essay" hidden>
+  <p class="kick">Section 2: Contextualized Analysis Essay</p>
+  <h2>How Unspoken Grief Breaks a Marriage in Jhumpa Lahiri’s “A Temporary Matter”</h2>
+<p>The notice that opens Jhumpa Lahiri’s “A Temporary Matter” promises that the trouble will not last: one hour without power each evening for five days, and then life goes back to normal. The flat, official phrase “a temporary matter” sets up the story’s main irony, because the blackout is the only temporary thing in it. Six months after their son was stillborn, Lahiri (1999) describes how the couple “had become experts at avoiding each other in their three-bedroom house, spending as much time on separate floors as possible.” The cold word “experts” turns avoidance into a skill they have practiced. The darkness lets them talk again, and what they say ends the marriage instead of saving it. This essay argues that two craft choices, a limited narrative perspective and a morally ambiguous ending, show how grief that goes unspoken can break a bond more surely than the loss itself. The silence also comes from outside the couple: gender expectations, career pressure, and a community that does not know how to recognize this kind of loss.</p>
+<h3>Seeing Through One Pair of Eyes</h3>
+<p>Lahiri writes in the third person, but she stays almost entirely inside Shukumar’s mind. We get what he remembers, fears, and assumes about his wife, while Shoba’s thoughts stay closed to us. That matters, because Shukumar is not a reliable judge of her. Of her nightly visits to his study, the narrator says, “It was the one time in the day she sought him out, and yet he’d come to dread it. He knew it was something she forced herself to do” (Lahiri, 1999). The verb “knew” gives him away. He never asks her; he just knows.</p>
+<p>Because we stay inside his head, we share his hope. The confessions grow more intimate, and the plot seems to move toward reconciliation. On the fifth night, Shoba turns on the light and says, “I want you to see my face when I tell you this” (Lahiri, 1999). Shukumar recognizes the words she used when she announced her pregnancy, so he expects the same kind of news. He is wrong. Shukumar is fooled, and so are we, because Lahiri never lets us into the mind of the one person who knew the truth. Shoba’s silence on the page matches her silence in the marriage. Brada-Williams (2004) reads the whole collection as linked by care and neglect, and this opening story shows how alike the two can look from one side.</p>
+<h3>An Ending With No Clear Villain</h3>
+<p>When Shoba reveals that she has signed a lease on an apartment, Shukumar finally understands the game:</p>
+<blockquote>All this time she’d been looking for an apartment, testing the water pressure, asking a Realtor if heat and hot water were included in the rent. It sickened Shukumar, knowing that she had spent these past evenings preparing for a life without him. He was relieved and yet he was sickened. This was what she’d been trying to tell him for the past four evenings. This was the point of her game. (Lahiri, 1999)</blockquote>
+<p>The syntax carries his shock. The first sentence piles up small, practical tasks, which makes Shoba’s plan feel calm and long prepared. Then “sickened” comes back, and “relieved and yet he was sickened” splits him in two. The last two sentences both begin with “This was,” as if he is pointing at the truth one piece at a time.</p>
+<p>Shoba’s plan is a kind of deception, but the story gives her reasons too. “It was nobody’s fault, she continued. They’d been through enough. She needed some time alone” (Lahiri, 1999). The short sentences sound rehearsed, as if she has said them to herself many times. Shukumar answers by telling the one secret he had sworn to keep: he held their son before the cremation, and the baby was a boy. Lahiri (1999) explains that “he promised himself that day that he would never tell Shoba, because he still loved her then, and it was the one thing in her life that she had wanted to be a surprise.” The word “then” is where the ambiguity sits. It hints that he no longer loves her the same way, so the confession could be revenge. It could also be honesty, the first time he openly shares his grief.</p>
+<p>The last lines read, “Shoba had turned the lights off. She came back to the table and sat down, and after a moment Shukumar joined her. They wept together, for the things they now knew” (Lahiri, 1999). The scene is neither a reunion nor a fight. The comma before “for the things they now knew” makes the reader pause, and “now” stresses that the knowledge came too late. The earlier confessions, such as a cheated exam and a returned sweater-vest, are small; the last two are the ones that break the marriage. Placing them side by side shows that the truth, told too late, can wound as deeply as a lie.</p>
+<h3>The Pressures Behind the Silence</h3>
+<p>Part of the reason they could not speak sooner lies outside the couple. Doka (1989) uses the term <i>disenfranchised grief</i> for a loss that others do not openly acknowledge or publicly mourn. A stillbirth can fit this idea. The neighbors leave a sympathy card and nothing more. Shoba’s mother speaks to Shukumar about the loss only once: “She never talked to him about Shoba; once, when he mentioned the baby’s death, she looked up from her knitting, and said, ‘But you weren’t even there’” (Lahiri, 1999). That remark ranks his grief below Shoba’s because he was absent. The story explains why he was away: “He hadn’t wanted to go to the conference, but she had insisted; it was important to make contacts, and he would be entering the job market next year” (Lahiri, 1999). Career pressure is part of why he missed the birth. After the loss, the usual gender roles flip. Shoba buries herself in work and “treated the house as if it were a hotel,” while Shukumar stays home and cooks from her recipes (Lahiri, 1999).</p>
+<p>Culture adds another layer. Shoba remembers blackouts and a rice ceremony in India, while Shukumar’s connection is distant, since “he studied its history from course books as if it were any other subject” (Lahiri, 1999). Monaco (2015) reads the collection as a portrait of the new Indian diaspora. That position leaves the couple between cultures, with no shared ritual to mourn a son who will never have his own rice ceremony. When a loss has no public ritual, the people who carry it are left to grieve alone.</p>
+<h3>Conclusion</h3>
+<p>The title promises something temporary. The blackout is, but what the darkness shows is not. Through Shukumar’s limited view, Lahiri makes readers share his hope and his blindness. Through an ending with no clear villain, she makes them judge without an easy answer. The story also carries two ideas that reach past literature: every narrator sees only part of the picture, and private pain is often shaped by public pressure. The couple’s real tragedy is that they had no one, and no language, to help them speak sooner.</p>
+</section>
+
+<style>
+.track{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 18px}
+.track span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:1px solid var(--line);color:var(--soft)}
+.track span.on{border-color:var(--glow);color:#1b130e;background:var(--glow);box-shadow:0 0 16px #f3c48777}
+.track span.done{border-color:var(--ember);color:var(--ink)}
+.track small{color:var(--soft);font-size:14px;margin-left:4px}
+.dark{position:relative;border-radius:14px;padding:clamp(20px,2.5vw,34px) clamp(10px,2vw,26px) clamp(24px,2.5vw,38px);background:#0d0a0e;touch-action:pan-y;cursor:crosshair;--x:20%;--y:60px}
+.scroll{position:relative;background:linear-gradient(#b9a98a,var(--paper) 14px,var(--paper) calc(100% - 14px),#b9a98a);color:var(--paperink);padding:clamp(22px,3vw,40px) clamp(18px,3vw,44px);border-radius:6px;box-shadow:inset 0 0 40px #6b4f3355}
+.scroll::before,.scroll::after{content:"";position:absolute;left:-10px;right:-10px;height:16px;border-radius:9px;background:linear-gradient(#9c8460,#d6c7a8 45%,#8a7250)}
+.scroll::before{top:-8px}.scroll::after{bottom:-8px}
+.scroll h3{font-family:"IM Fell English",serif;color:#4a3422;font-size:clamp(24px,1.5vw + 10px,34px)}
+.scroll p,.scroll li{font-family:Caveat,cursive;font-size:clamp(24px,1.2vw + 14px,32px);line-height:1.3;margin:0 0 .5em}
+.scroll .q{font-family:Caveat,cursive;font-size:clamp(25px,1.3vw + 14px,34px);color:#5a2c17;padding-left:14px;border-left:2px solid #8a5a3a66}
+.scroll cite{display:block;font:15px "Source Sans 3",sans-serif;color:#6b5540}
+.dark{--r:150px}@media(min-width:1000px){.dark{--r:200px}}
+.dark .scroll{-webkit-mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 45%,#0000001a 100%);mask:radial-gradient(circle var(--r) at var(--x) var(--y),#000 45%,#0000001a 100%)}
+.dark.lit .scroll{-webkit-mask:none;mask:none}
+.dark::after{content:"";position:absolute;left:var(--x);top:var(--y);width:320px;height:320px;transform:translate(-50%,-50%);background:radial-gradient(circle,#f3c48730,transparent 65%);pointer-events:none;mix-blend-mode:screen}
+.dark.lit::after{display:none}
+.candle{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-20%);width:44px;height:84px;border:0;padding:0;background:none;cursor:grab;touch-action:none;z-index:3}
+.candle:active{cursor:grabbing}
+.candle .wax{position:absolute;left:12px;bottom:0;width:20px;height:44px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#d9cdb5,#f5ecdb 45%,#c9bb9f)}
+.candle .wick{position:absolute;left:21px;bottom:43px;width:2px;height:7px;background:#2a1d14}
+.candle .flame{position:absolute;left:12px;bottom:48px;width:20px;height:32px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,#fff6d8 0,#f8c66a 35%,#e8743a 70%,#e8743a00 72%);transform-origin:50% 90%;animation:flicker 1.6s ease-in-out infinite;filter:drop-shadow(0 0 10px #f3c487)}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-2deg)}30%{transform:scale(1.06,.95) rotate(2deg)}60%{transform:scale(.96,1.05) rotate(-1deg)}}
+.candle.drag .flame{animation:sway .35s ease-in-out infinite alternate;filter:drop-shadow(0 0 18px #f3c487)}
+@keyframes sway{from{transform:scale(1.1,1.2) rotate(-8deg)}to{transform:scale(1.15,1.25) rotate(6deg)}}
+.dark.lit .candle{display:none}
+.tools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:15px;color:var(--soft)}
+.ghost{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.task{margin-top:24px}
+.task h3{font-size:22px}
+label.l{display:block;margin:12px 0 6px;font-weight:600}
+textarea{width:100%;min-height:96px;background:#120e13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:17px}
+.hint{font-size:15px;color:var(--soft);margin:4px 0 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#120e13;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.opt input{margin-top:6px;width:20px;height:20px;accent-color:var(--ember)}
+.opt:has(input:checked){border-color:#f3c48799;background:#221a21}
+.slip{background:var(--paper);color:var(--paperink);border-radius:6px;padding:14px 16px 16px;margin:16px 0;transition:transform .25s,box-shadow .25s;box-shadow:0 6px 16px #0006}
+.slip.lift{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 30px #000a}
+.slip .who{font:600 14px "Source Sans 3",sans-serif;color:#6b4a33;margin:0}
+.slip .t{font-family:Caveat,cursive;font-size:26px;line-height:1.2;margin:2px 0 10px}
+.rail{position:relative;height:46px;margin:0 16px;touch-action:none;cursor:pointer}
+.rail::before{content:"";position:absolute;left:0;right:0;top:20px;height:6px;border-radius:3px;background:linear-gradient(90deg,#8aa07a,#c9a25c,#b4532f)}
+.rail i{position:absolute;top:16px;width:2px;height:14px;background:#5a4534;transform:translateX(-1px)}
+.knob{position:absolute;top:6px;left:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:0;background:radial-gradient(circle at 40% 35%,#f8c66a,#b4532f);box-shadow:0 3px 8px #0007;cursor:grab;transition:left .3s cubic-bezier(.3,1.6,.5,1)}
+.knob.drag{transition:none;transform:scale(1.2);box-shadow:0 0 0 6px #f3c48755,0 6px 14px #0008}
+.ends{display:flex;justify-content:space-between;font:13px "Source Sans 3",sans-serif;color:#6b5540;margin:0 4px}
+.val{font:600 15px "Source Sans 3",sans-serif;color:#7a2f12;margin:6px 0 0;display:inline-block}
+.val.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.25)}}
+.prev{background:#120e13;border:1px dashed #f3c48788;border-radius:10px;padding:12px 14px;margin:10px 0}
+.navb{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.navb button{min-height:48px;padding:10px 24px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.navb .go{background:var(--ember);border-color:var(--ember);color:#1b130e;font-weight:600}
+.navb button:disabled{opacity:.35;cursor:not-allowed}
+.need{font-size:15px;color:var(--glow);min-height:1.4em;margin:8px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+@media(max-width:960px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:961px){.colR>.task:first-child,.colR>.hint:first-child{margin-top:0}.colL{position:sticky;top:84px}}
+@media(max-width:600px){.navb button{flex:1}.top a{padding:8px 12px}}
+pre{white-space:pre-wrap;background:#120e13;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;max-height:320px;overflow:auto}
+</style>
+<section class="page" id="p-activity" hidden>
+  <p class="kick">Section 3: Embedded Interactive Activity</p>
+  <h2>Their Five Nights in the Dark</h2>
+  <p class="hint">Drag the candle across each scroll to read it. Prefer to read without the candle? Use “Read in full light.” Answers stay on this device unless you copy them.</p>
+  <div class="track" id="track" aria-label="Progress through the five nights"></div>
+  <div id="stage" aria-live="polite"></div>
+  <div class="navb"><button id="back" type="button">Back</button><button id="next" class="go" type="button">Next</button></div>
+  <p class="need" id="need"></p>
+</section>
+
+<section class="page prose" id="p-rationale" hidden>
+  <p class="kick">Section 4</p>
+  <h2>Pedagogical Rationale</h2>
+  <p>I built “Their Five Nights in the Dark” as a short choice-based scenario on a simple website, hosted for free on Netlify. I chose a website over a ready-made board like Padlet for one main reason: order. A shared board shows every post at once, which would spoil the ending. A website lets me control what readers see and when they see it, and that control is the point of the activity. My essay argues that Lahiri keeps readers inside Shukumar’s limited view until the last night. The activity does the same thing on purpose.</p>
+<p>The design follows the story’s five evenings. It opens with a short introduction, a content note, and clear instructions, then a warm-up question about why secrets feel easier to tell in the dark. Each night opens only after the reader finishes the one before. On Nights 1 to 4, readers place the couple’s confessions on a line from “harmless” to “hurtful.” This sorting task makes them weigh each secret and notice that the early ones seem small. On Night 2, they predict what Shoba is really trying to say, and the site keeps that guess. On Nights 3 and 4, they explain a character’s motive using a detail from the story.</p>
+<p>On Night 5, the lease comes out, and the reader’s earlier guess appears beside a question: “Were you fooled, like Shukumar?” The surprise becomes evidence they can study instead of a simple twist. They then revise their first reading in a sentence or two.</p>
+<p>The final task gives a voice to the character the story keeps silent. Readers write a few sentences of Shoba’s thoughts and place Shukumar’s last confession on a scale from “honest” to “cruel,” with “both” in the middle. There is no single right answer, because the story does not give one. Predicting, sorting, revising, and judging all ask readers to use textual evidence and defend a position, which is the core of critical literacy. The activity ends by sending readers back to the story’s last line.</p>
+<p>The candle design also comes from the story. Each night is written on a dark scroll, and readers drag a candle across it to read, so they see only part of the page at a time, the way Shukumar sees only part of his wife. Because candlelight can be hard to read, a “Read in full light” button shows the whole scroll, the candle also moves with the arrow keys, and animation stops for readers who turn off motion. The site opens from one link, needs no account, works on a phone, and can be used with a keyboard. A teacher can collect answers through a short form to open a class discussion.</p>
+<p>The design has a cost. A website takes longer to build than a Padlet board. I accept that cost because the story’s meaning depends on what is hidden and then revealed, and a website lets readers live through that order instead of only reading about it.</p>
+</section>
+
+<section class="page prose" id="p-references" hidden>
+  <p class="kick">Sources</p>
+  <h2>References and Media Credits</h2>
+  <h3>Primary Text</h3>
+<p style="padding-left:2em;text-indent:-2em">Lahiri, J. (1999). A temporary matter. In <i>Interpreter of maladies</i> (pp. 1–22). Houghton Mifflin.</p>
+<h3>Secondary Sources</h3>
+<p style="padding-left:2em;text-indent:-2em">Barnard College. (n.d.). <i>Jhumpa Lahiri</i>. <a href="https://barnard.edu/profiles/jhumpa-lahiri">https://barnard.edu/profiles/jhumpa-lahiri</a></p>
+<p style="padding-left:2em;text-indent:-2em">Brada-Williams, N. (2004). Reading Jhumpa Lahiri’s <i>Interpreter of Maladies</i> as a short story cycle. <i>MELUS, 29</i>(3/4), 451–464. <a href="https://www.jstor.org/stable/4141867">https://www.jstor.org/stable/4141867</a></p>
+<p style="padding-left:2em;text-indent:-2em">Doka, K. J. (Ed.). (1989). <i>Disenfranchised grief: Recognizing hidden sorrow</i>. Lexington Books.</p>
+<p style="padding-left:2em;text-indent:-2em">Lewis Center for the Arts. (2020, September). <i>Jhumpa Lahiri champions the writerly art of translation</i>. Princeton University. <a href="https://arts.princeton.edu/news/2020/09/jhumpa-lahiri-champions-the-writerly-art-of-translation/">https://arts.princeton.edu/news/2020/09/jhumpa-lahiri-champions-the-writerly-art-of-translation/</a></p>
+<p style="padding-left:2em;text-indent:-2em">Monaco, A. (2015). Jhumpa Lahiri, the interpreter of the new Indian diaspora. <i>Impossibilia, 9</i>, 72–92. <a href="https://revistaseug.ugr.es/index.php/impossibilia/article/view/23277">https://revistaseug.ugr.es/index.php/impossibilia/article/view/23277</a></p>
+<p style="padding-left:2em;text-indent:-2em">National Endowment for the Humanities. (n.d.). <i>Jhumpa Lahiri</i>. <a href="https://www.neh.gov/about/awards/national-humanities-medals/jhumpa-lahiri">https://www.neh.gov/about/awards/national-humanities-medals/jhumpa-lahiri</a></p>
+<p style="padding-left:2em;text-indent:-2em">The Pulitzer Prizes. (n.d.). <i>Interpreter of maladies, by Jhumpa Lahiri</i>. <a href="https://www.pulitzer.org/winners/jhumpa-lahiri">https://www.pulitzer.org/winners/jhumpa-lahiri</a></p>
+  <h3>Media credits</h3>
+  <p>The portrait on the landing page is the author’s own photograph. The photograph of Jhumpa Lahiri on the overview page was supplied by the author of this showcase, and its background was removed digitally. <mark>Add the photo’s source and date here.</mark> All other graphics, including the candles and scrolls, are original and drawn with code. Fonts: IM Fell English, Caveat, and Source Sans 3 from Google Fonts. Night summaries are written in my own words; quotations from the story are short and cited.</p>
+</section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = {entered:false, step:0, lit:false, a:{}};
+const save = () => { try{ localStorage.setItem('fivenights2', JSON.stringify(S)); }catch(e){} };
+
+/* ---------- routing ---------- */
+const PAGES = ['author','statement','essay','activity','rationale','references'];
+function route(){
+  const h = location.hash.slice(1);
+  if(!h || h==='home'){ showLanding(true); scrollTo({top:0}); return; }
+  S.entered = true; save();
+  $('landing').hidden = true; $('site').hidden = false;
+  const p = PAGES.includes(h) ? h : 'statement';
+  PAGES.forEach(x => $('p-'+x).hidden = x!==p);
+  document.querySelectorAll('.top a').forEach(a => a.classList.toggle('on', a.getAttribute('href')==='#'+p));
+  if(p==='activity') renderStep(false);
+  scrollTo({top:0});
+}
+function showLanding(yes){ $('landing').hidden = !yes; $('site').hidden = yes; }
+function go(p){ if(location.hash!=='#'+p) location.hash = p; else route(); }
+$('enter').addEventListener('click', () => { S.entered = true; save(); go('author'); });
+addEventListener('hashchange', route);
+
+/* ---------- activity data ---------- */
+// Confession slips for the sorting task. Check wording against your copy of the story.
+const SLIPS = [
+  {id:'s1', who:'Shoba', text:'The first time she was alone in his apartment, she looked in his address book to see if he had written her in.'},
+  {id:'s2', who:'Shukumar', text:'In college, he cheated on an exam.'},
+  {id:'s3', who:'Shukumar', text:'He returned a sweater-vest that Shoba gave him.'}
+];
+const SCALE = ['Harmless','Small','Mixed','Serious','Hurtful'];
+const txt = (id,label,hint) => `<label class="l" for="${id}">${label}</label><textarea id="${id}" data-k="${id}">${esc(S.a[id])}</textarea>${hint?`<p class="hint">${hint}</p>`:''}`;
+const pick = (name,label,items) => `<p class="l" style="font-weight:600;margin:12px 0 6px">${label}</p><div class="opts" role="radiogroup" aria-label="${esc(label)}">${items.map((it,i)=>`<label class="opt"><input type="radio" name="${name}" id="${name}${i}" value="${esc(it)}" data-k="${name}" ${S.a[name]===it?'checked':''}><span>${it}</span></label>`).join('')}</div>`;
+const Q = (q) => `<p class="q">“${q}”<cite>(Lahiri, 1999)</cite></p>`;
+
+const STEPS = [
+ {night:0, req:[], title:'Before the lights go out', story:`
+   <p>Shoba and Shukumar are an Indian American couple in Boston. Six months ago, their son was stillborn.</p>
+   <p>They still share a house, but they live on separate floors and barely speak.</p>
+   <p>Then a notice comes: for five days, the power will be cut for one hour each evening, at eight. Only a temporary matter, it says.</p>
+   <p>Everything you learn comes through Shukumar, the husband. Keep that in mind.</p>`,
+  task:()=>`<p class="hint"><b>Content note:</b> this story deals with pregnancy loss and grief. Take your time.</p>`},
+ {night:0, req:[], title:'How to play', story:`
+   <p>1. The nights open in order. No skipping ahead.</p>
+   <p>2. Finish each task to unlock the next night.</p>
+   <p>3. Some questions ask for your judgment. They have no single right answer.</p>
+   <p>4. Every answer needs a reason or a detail from the story.</p>`,
+  task:()=>`<p class="hint">About 20 to 25 minutes. You can start before you finish the story; the ending stays hidden until Night 5.</p>`},
+ {night:0, req:['open','openWhy'], title:'Lights out', story:`<p>Before the first night, think about the dark itself.</p><p>Why might a secret be easier to tell when you cannot see a face?</p>`,
+  task:()=>`<div class="task">${pick('open','Why might it be easier to tell a secret in the dark? Choose one.',['You cannot see the other person’s face.','They cannot see your face.','It feels like a game, not a real talk.','It is not easier at all.'])}${txt('openWhy','Add one sentence to explain your choice.')}</div>`},
+ {night:1, req:['n1'], title:'Night 1: Candles on the table', story:`
+   <p>At eight, the lights go out. For the first time in months, they eat at the same table, by candlelight.</p>
+   <p>Shoba remembers blackouts at her grandmother’s house in India, where everyone had to say something in the dark.</p>
+   <p>She suggests a game: each will tell the other something they have never said before.</p>`,
+  task:()=>`<div class="task"><h3>Your turn</h3>${txt('n1','Why do you think Shoba suggests this game now, after months of silence?','Two or three sentences.')}</div>`},
+ {night:2, req:['predict'], title:'Night 2: Waiting for the dark', story:`
+   ${Q('All day Shukumar had looked forward to the lights going out.')}
+   <p>He keeps thinking about what Shoba told him the night before. They eat by candlelight again and trade more small secrets.</p>
+   <p>To Shukumar, the dark seems to be bringing them back together.</p>`,
+  task:()=>`<div class="task"><h3>Make a prediction</h3>${txt('predict','What do you think Shoba is really trying to tell Shukumar with this game?','One or two sentences. Your guess will come back on Night 5.')}</div>`},
+ {night:3, req:['mShoba','mShobaWhy'], title:'Night 3: Easier now', story:`
+   <p>The confessions come more freely. Shukumar starts to hope.</p>
+   <p>But we only see what he sees, and he never asks Shoba what she is thinking.</p>`,
+  task:()=>`<div class="task"><h3>Why did she do it?</h3>${pick('mShoba','What is the most likely reason for Shoba’s game?',['She wants them to grow close again.','She is preparing him for bad news.','She can only say hard things without seeing his face.','Something else.'])}${txt('mShobaWhy','Point to one detail from the story that supports your choice.')}</div>`},
+ {night:4, req:['mShuk','mShukWhy'], title:'Night 4: Small confessions', story:`
+   <p>By now both of them have shared several secrets. Most of them are small.</p>
+   <p>Sort the slips below. Then ask why they stay small.</p>`,
+  task:()=>`<div class="task"><h3>Sort the confessions</h3><p class="hint">Drag the wax seal along each line, from harmless to hurtful. You can also tap the line or use the arrow keys.</p>
+   ${SLIPS.map(s=>{const v=S.a[s.id]??1;return `<div class="slip" id="${s.id}c"><p class="who">${s.who}’s confession</p><p class="t">${s.text}</p>
+     <div class="rail" data-s="${s.id}">${[0,1,2,3,4].map(i=>`<i style="left:${i*25}%"></i>`).join('')}<button type="button" class="knob" id="${s.id}" role="slider" aria-label="How hurtful is ${s.who}’s confession?" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${v}" aria-valuetext="${SCALE[v-1]}" style="left:${(v-1)*25}%"></button></div>
+     <div class="ends"><span>Harmless</span><span>Hurtful</span></div><span class="val" id="${s.id}v">${SCALE[v-1]}</span></div>`}).join('')}</div>
+   <div class="task"><h3>Why keep it small?</h3>${pick('mShuk','Why might Shukumar choose such small confessions?',['To protect Shoba from more pain.','To protect himself.','Because he thinks the game is just for fun.','Something else.'])}${txt('mShukWhy','Point to one detail from the story that supports your choice.')}</div>`},
+ {night:5, req:['revise'], title:'Night 5: The light comes on', story:`
+   <p>On the fifth night, Shoba turns on the light.</p>
+   ${Q('I want you to see my face when I tell you this.')}
+   <p>She used the same words when she told him she was pregnant. This time she tells him she has signed a lease on an apartment. She is moving out.</p>
+   <p>Then Shukumar shares the secret he swore to keep: he held their son before the cremation. The baby was a boy.</p>`,
+  task:()=>`<div class="task"><h3>Were you fooled, like Shukumar?</h3><p class="hint">Your Night 2 guess:</p><div class="prev">${S.a.predict?esc(S.a.predict):'<i>No guess saved.</i>'}</div>${txt('revise','What clue did you miss, and how does it change your first reading?','One or two sentences.')}</div>`},
+ {night:5, req:['voice','judge','judgeWhy'], title:'In Shoba’s voice', story:`<p>The story never lets us inside Shoba’s mind.</p><p>Now you can give her a voice.</p>`,
+  task:()=>`<div class="task">${txt('voice','Write three to five sentences of what Shoba might be thinking on the last night.','Write as Shoba: “I…”')}${pick('judge','Was Shukumar’s final confession honest or cruel?',['Honest','Both','Cruel'])}${txt('judgeWhy','Support your choice with a quotation or detail.','Hint: look at the word “then” in the line about why he never told her.')}</div>`},
+ {night:5, req:['knew'], title:'What they now knew', story:`${Q('They wept together, for the things they now knew.')}<p>Read the last line once more.</p>`,
+  task:()=>`<div class="task">${txt('knew','What do they “now know”? Why did it take five nights to say it?')}</div>
+   <div class="task"><h3>Your answers</h3><p class="hint">Copy your answers to share with your teacher or class.</p><pre id="sum"></pre>
+   <button type="button" class="ghost" id="copy" style="background:var(--ember);color:#1b130e;border-color:var(--ember)">Copy my answers</button> <span id="copied" class="hint" role="status"></span></div>`}
+];
+const LABELS={open:'Lights out',openWhy:'Why',n1:'Night 1: Why the game',predict:'Night 2: My prediction',mShoba:'Night 3: Shoba’s motive',mShobaWhy:'Night 3: Detail',s1:'Sort: address book',s2:'Sort: exam',s3:'Sort: sweater-vest',mShuk:'Night 4: Shukumar’s motive',mShukWhy:'Night 4: Detail',revise:'Night 5: What I missed',voice:'Shoba’s voice',judge:'Final confession',judgeWhy:'Support',knew:'What they now knew'};
+const summary=()=>Object.keys(LABELS).filter(k=>S.a[k]!=null&&S.a[k]!=='').map(k=>`${LABELS[k]}: ${/^s\d$/.test(k)?SCALE[S.a[k]-1]:S.a[k]}`).join('\n\n');
+const filled=k=>String(S.a[k]??'').trim().length>=(/^(open|mShoba|mShuk|judge)$/.test(k)?1:10);
+
+function check(){
+  const st=STEPS[S.step], miss=st.req.filter(k=>!filled(k));
+  $('next').disabled=miss.length>0||S.step===STEPS.length-1;
+  $('next').textContent=S.step===STEPS.length-1?'The end':'Next';
+  $('need').textContent=miss.length?'Finish the task to unlock the next step. Written answers need at least a short sentence.':'';
+  $('back').disabled=S.step===0;
+  if($('sum')) $('sum').textContent=summary();
+}
+function track(){
+  const n=STEPS[S.step].night;
+  $('track').innerHTML=[1,2,3,4,5].map(i=>`<span class="${i===n?'on':i<n?'done':''}" aria-label="Night ${i}${i===n?', current':''}">${i}</span>`).join('')+`<small>${n?`Night ${n} of 5`:'Before the nights'}</small>`;
+}
+function renderStep(focus){
+  const st=STEPS[S.step];
+  $('stage').innerHTML=`<div class="cols"><div class="colL"><div class="dark${S.lit?' lit':''}" id="dark">
+     <div class="scroll"><h3>${st.title}</h3>${st.story}</div>
+     <button type="button" class="candle" id="candle" aria-label="Candle. Drag it, or use the arrow keys, to light the scroll."><span class="wax"></span><span class="wick"></span><span class="flame"></span></button>
+   </div>
+   <div class="tools"><span>${S.lit?'Full light is on.':'Drag the candle to read.'}</span><button type="button" class="ghost" id="lightBtn" aria-pressed="${S.lit}">${S.lit?'Back to candlelight':'Read in full light'}</button></div></div>
+   <div class="colR">${st.task()}</div></div>`;
+  track(); check(); bindCandle(); bindRails();
+  $('lightBtn').onclick=()=>{S.lit=!S.lit;save();renderStep(false);};
+  $('copy')?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(summary());$('copied').textContent='Copied.';}catch(e){const r=document.createRange();r.selectNodeContents($('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Selected. Press Ctrl+C (or Cmd+C) to copy.';}});
+  if(focus) $('stage').querySelector('h3')?.scrollIntoView({block:'center'});
+}
+
+/* ---------- candle drag ---------- */
+function bindCandle(){
+  const d=$('dark'), c=$('candle'); if(!d||!c) return;
+  let x=70, y=60;
+  const set=(nx,ny)=>{const r=d.getBoundingClientRect();x=Math.max(10,Math.min(r.width-10,nx));y=Math.max(10,Math.min(r.height-10,ny));d.style.setProperty('--x',x+'px');d.style.setProperty('--y',y+'px');};
+  set(x,y);
+  const at=e=>{const r=d.getBoundingClientRect();set(e.clientX-r.left,e.clientY-r.top-20);};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);c.classList.add('drag');});
+  c.addEventListener('pointermove',e=>{if(c.classList.contains('drag'))at(e);});
+  const end=()=>c.classList.remove('drag');
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  d.addEventListener('pointerdown',e=>{if(e.target===c||e.pointerType==='touch')return;at(e);});
+  d.addEventListener('click',e=>{if(e.pointerType==='touch'||e.target!==c)at(e);});
+  c.addEventListener('keydown',e=>{const k={ArrowLeft:[-30,0],ArrowRight:[30,0],ArrowUp:[0,-30],ArrowDown:[0,30]}[e.key];if(k){e.preventDefault();set(x+k[0],y+k[1]);}});
+}
+
+/* ---------- confession sorting drag ---------- */
+function setSlip(id,v,anim){
+  v=Math.max(1,Math.min(5,v)); const k=$(id); if(!k) return;
+  const changed=S.a[id]!==v; S.a[id]=v; save();
+  k.style.left=(v-1)*25+'%'; k.setAttribute('aria-valuenow',v); k.setAttribute('aria-valuetext',SCALE[v-1]);
+  const lab=$(id+'v'); lab.textContent=SCALE[v-1];
+  if(anim&&changed){lab.classList.remove('pop');void lab.offsetWidth;lab.classList.add('pop');}
+  check();
+}
+function bindRails(){
+  document.querySelectorAll('.rail').forEach(rail=>{
+    const id=rail.dataset.s, k=$(id), card=$(id+'c');
+    const val=e=>{const r=rail.getBoundingClientRect();return Math.round(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*4)+1;};
+    k.addEventListener('pointerdown',e=>{e.preventDefault();k.setPointerCapture(e.pointerId);k.classList.add('drag');card.classList.add('lift');});
+    k.addEventListener('pointermove',e=>{if(!k.classList.contains('drag'))return;const r=rail.getBoundingClientRect();k.style.left=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))+'%';});
+    const end=e=>{if(!k.classList.contains('drag'))return;k.classList.remove('drag');card.classList.remove('lift');setSlip(id,val(e),true);};
+    k.addEventListener('pointerup',end);k.addEventListener('pointercancel',()=>{k.classList.remove('drag');card.classList.remove('lift');setSlip(id,S.a[id]??1,false);});
+    rail.addEventListener('click',e=>{if(e.target!==k)setSlip(id,val(e),true);});
+    k.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(d){e.preventDefault();card.classList.add('lift');setSlip(id,(S.a[id]??1)+d,true);setTimeout(()=>card.classList.remove('lift'),250);}});
+  });
+}
+
+/* ---------- inputs & nav ---------- */
+document.addEventListener('input',e=>{const k=e.target.dataset?.k;if(!k)return;S.a[k]=e.target.value;save();check();});
+document.addEventListener('change',e=>{if(e.target.type==='radio'){S.a[e.target.dataset.k]=e.target.value;save();check();}});
+$('next').addEventListener('click',()=>{if(S.step<STEPS.length-1){if(S.step===6)SLIPS.forEach(s=>S.a[s.id]??=1);S.step++;save();renderStep(true);}});
+$('back').addEventListener('click',()=>{if(S.step>0){S.step--;save();renderStep(true);}});
+
+/* ---------- floating author photo: tilt toward the pointer ---------- */
+const stg=$('stage3d'), tl=$('tilt');
+if(stg&&tl&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  stg.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=stg.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;tl.style.setProperty('--ry',(px*18)+'deg');tl.style.setProperty('--rx',(-py*14)+'deg');});
+  stg.addEventListener('pointerleave',()=>{tl.style.setProperty('--ry','0deg');tl.style.setProperty('--rx','0deg');});
+}
+
+window.claude?.hot?.snapshot?.(()=>S);
+const start=d=>{const src=d&&d.a?d:(()=>{try{return JSON.parse(localStorage.getItem('fivenights2')||'null');}catch(e){return null;}})();
+  if(src&&src.a){S.step=Math.min(src.step|0,STEPS.length-1);S.a=src.a;S.lit=!!src.lit;S.entered=!!src.entered;}
+  route();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
